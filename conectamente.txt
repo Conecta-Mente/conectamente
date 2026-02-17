@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConectaMente</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e8b57, #6ec6a8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:#fff;
+}
+
+.card{
+    background:#ffffff15;
+    backdrop-filter: blur(10px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:450px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+p{
+    font-size:15px;
+    line-height:1.5;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#ffffff;
+    color:#2e8b57;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e0f2e9;
+}
+
+.small{
+    margin-top:15px;
+    font-size:13px;
+    opacity:0.9;
+}
+</style>
+
+<script>
+function mostrarFormulario(){
+    document.getElementById("contenido").innerHTML = `
+        <h2>Cuéntanos cómo te sientes</h2>
+        <p>Tu información es confidencial.</p>
+        <form onsubmit="mostrarConfirmacion(event)">
+            <select required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none;">
+                <option value="">Estado emocional actual</option>
+                <option>Tranquilo</option>
+                <option>Estresado</option>
+                <option>Ansioso</option>
+                <option>Abrumado</option>
+            </select>
+
+            <textarea required placeholder="¿Qué situación te preocupa?"
+            style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none;"></textarea>
+
+            <button type="submit">Enviar solicitud</button>
+        </form>
+    `;
+}
+
+function mostrarConfirmacion(event){
+    event.preventDefault();
+    document.getElementById("contenido").innerHTML = `
+        <h2>Solicitud enviada</h2>
+        <p>Gracias por confiar en ConectaMente.</p>
+        <p>Un profesional se pondrá en contacto contigo pronto.</p>
+        <button onclick="location.reload()">Volver al inicio</button>
+    `;
+}
+</script>
+
+</head>
+
+<body>
+<div class="card" id="contenido">
+    <h1>ConectaMente</h1>
+    <p>Plataforma virtual de salud mental para estudiantes universitarios.</p>
+    <p>Accede a orientación emocional confidencial y acompañamiento profesional.</p>
+    <button onclick="mostrarFormulario()">Solicitar apoyo ahora</button>
+    <div class="small">Porque tu bienestar importa.</div>
+</div>
+</body>
+</html>
